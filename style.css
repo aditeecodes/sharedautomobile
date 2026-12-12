@@ -1,0 +1,6 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{background:#F8F4FF;color:#24143D;font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+
+@keyframes ring{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.6);opacity:0}}.ring{animation:ring 1.6s ease-out infinite;transform-origin:center}
+
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #FF8A35;outline-offset:2px}
