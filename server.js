@@ -5,7 +5,13 @@ const path = require('path');
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public'))); // serves index.html, style.css, script.js
+const fs = require('fs');
+// Frontend files: served from the project root (where they are in your repo), or ./public if you move them there.
+const web = (f) => (fs.existsSync(path.join(__dirname, f)) ? path.join(__dirname, f) : path.join(__dirname, 'public', f));
+app.get('/', (_, res) => res.sendFile(web('index.html')));
+app.get('/index.html', (_, res) => res.sendFile(web('index.html')));
+app.get('/style.css', (_, res) => res.sendFile(web('style.css')));
+app.get('/script.js', (_, res) => res.sendFile(web('script.js')));
 
 // ---------- Mock data (same as the frontend) ----------
 const passengers = [
@@ -107,4 +113,6 @@ app.put('/api/profile', (req, res) => { for (const k of ['name', 'college', 'pho
 
 app.use('/api', (_, res) => res.status(404).json({ error: 'Not found' }));
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`NEXADRIVE running on http://localhost:${PORT}`));
+// Local run: `npm start`. On Vercel the app is exported and run as a serverless function.
+if (require.main === module) app.listen(PORT, () => console.log(`NEXADRIVE running on http://localhost:${PORT}`));
+module.exports = app;
